@@ -64,7 +64,7 @@ export class PlayComponent implements OnInit{
       const dto: CreateScoreDTO = {
         pseudo: pseudo,
         scoreValue: parseInt(scoreValue),
-        timeInSeconds: timeInSeconds,
+        timeInSeconds: timeInSeconds,  // on envoie un number
         isPublic: isPublic
       };
 

@@ -4,6 +4,7 @@ import { lastValueFrom } from 'rxjs';
 import { Score } from '../models/score';
 import { CreateScoreDTO } from '../models/create-score.dto';
 
+
 const domain = "https://localhost:7113"; // port de mon API
 
 @Injectable({
@@ -13,11 +14,11 @@ export class ScoreService {
 
   constructor(public http: HttpClient) { }
 
-  // Créer un nouveau score
+  // POST /api/Scores/PostScore - Créer un nouveau score
   async createScore(dto: CreateScoreDTO): Promise<Score> {
     try {
       const response = await lastValueFrom(
-        this.http.post<Score>(`${domain}/api/Scores`, dto)
+        this.http.post<Score>(`${domain}/api/Scores/PostScore`, dto)
       );
       return response;
     } catch (error) {
@@ -25,11 +26,11 @@ export class ScoreService {
     }
   }
 
-  // Récupérer tous les scores publics
+  // GET /api/Scores/GetPublicScores - Récupérer tous les scores publics
   async getPublicScores(): Promise<Score[]> {
     try {
       const response = await lastValueFrom(
-        this.http.get<Score[]>(`${domain}/api/Scores/Public`)
+        this.http.get<Score[]>(`${domain}/api/Scores/GetPublicScores`)
       );
       return response;
     } catch (error) {
@@ -37,11 +38,11 @@ export class ScoreService {
     }
   }
 
-  // Récupérer mes scores personnels
+  // GET /api/Scores/GetMyScores - Récupérer mes scores personnels  (nécessite Authorization: Bearer <token>)
   async getMyScores(): Promise<Score[]> {
     try {
       const response = await lastValueFrom(
-        this.http.get<Score[]>(`${domain}/api/Scores/Mine`)
+        this.http.get<Score[]>(`${domain}/api/Scores/GetMyScores`)
       );
       return response;
     } catch (error) {
@@ -49,11 +50,11 @@ export class ScoreService {
     }
   }
 
-  // Changer la visibilité d'un score
+  // PUT /api/Scores/ChangeScoreVisibility/{id} - Changer la visibilité d'un score (nécessite JWT, pas de body)
   async changeScoreVisibility(score: Score): Promise<void> {
     try {
       await lastValueFrom(
-        this.http.put(`${domain}/api/Scores/${score.id}`, {
+        this.http.put(`${domain}/api/Scores/ChangeScoreVisibility/${score.id}`, {
           isPublic: !score.isPublic
         })
       );
